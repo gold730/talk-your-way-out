@@ -39,7 +39,7 @@ The free AI has a daily limit. When it runs out, characters use written practice
 | **Real AI replies** | They answer what you actually said, and plain code keeps the score |
 | **Five ways to play** | Solo, Dares, 2 players, Tonight's Bouncer and the Dungeon |
 | **Different nights** | The Bouncer's mood changes each game, so one script can't always win |
-| **Medals and result card** | Gold, silver or bronze, your best line, and a button to copy it |
+| **Medals and result card** | Gold, silver or bronze, your best line, and a small icon to share it |
 | **Voice, music and sound** | Talk with your mic, a menu song, and sounds for every mood |
 | **Online for free** | Play in the browser, on a phone or a computer |
 

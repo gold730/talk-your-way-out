@@ -280,18 +280,24 @@
     $("go").textContent = won && way.kind === "dungeon" ? "Next room" : won || special?.good ? "Play again" : "Try again"; showResult(won); sizeTitle(); card.hidden = false; if (!calm.matches) hear((s) => s.title(card.className === "won", $("card-title").children.length)); $("go").focus({ preventScroll: true });
   }
   function showResult(won) {
-    $("result").hidden = $("copy").hidden = way.kind === "pair" || way.kind === "dungeon" || game.result === "too-nice"; // the dungeon shows the streak instead, and two people shared it, so there's no one result
+    $("result").hidden = way.kind === "pair" || way.kind === "dungeon" || game.result === "too-nice"; // the dungeon shows the streak instead, and two people shared it, so there's no one result
     const n = moves.length, kind = Result.medal(n), top = Result.best(moves), bars = $("bars");
     $("earned").hidden = !won; if (won) { Medal.draw($("medal"), kind); $("medal-name").textContent = `${kind} medal`; $("medal-goal").textContent = Result.goal(n); }
     $("best-line").textContent = top ? `"${top.text}"` : "None of them. Ouch.";
     bars.replaceChildren(...moves.map(({ trust }) => { const b = document.createElement("i"); b.className = Result.colour(trust); b.style.setProperty("--trust", trust / 100); return b; }));
-    bars.setAttribute("aria-label", "After each message: " + moves.map((m) => `${m.trust}%`).join(", ")); $("copy").textContent = "Copy result";
+    bars.setAttribute("aria-label", "After each message: " + moves.map((m) => `${m.trust}%`).join(", "));
   }
-  $("copy").onclick = async () => {
-    const el = $("copy"), text = Result.share(level.name, game.result === "won", moves, way);
-    try { await navigator.clipboard.writeText(text); el.textContent = "Copied!"; hear((s) => s.click()); } catch { el.textContent = "Can't copy here"; }
-    setTimeout(() => { el.textContent = "Copy result"; }, 2000);
-  };
+  // The small share icon, on the menu and beside (i): the result when a game has just ended, or the link to the game.
+  // A phone opens its own share menu. A PC copies the text, ready to paste.
+  async function share() {
+    const done = level && !card.hidden && !$("result").hidden, text = done ? Result.share(level.name, game.result === "won", moves, way) : Result.LINK, say = this.querySelector("span"); hear((s) => s.click());
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { return await navigator.share({ text }); } catch (e) { if (e.name === "AbortError") return; } // closed without sending
+    }
+    try { await navigator.clipboard.writeText(text); say.textContent = done ? "Result copied!" : "Link copied!"; } catch { say.textContent = "Can't share here"; }
+    setTimeout(() => { say.textContent = ""; }, 2000);
+  }
+  for (const b of document.querySelectorAll(".share")) b.onclick = share;
   $("go").onclick = () => (way.kind !== "dungeon" ? start(level, Ways.again(way)) : WaysBar.dungeon(game.result === "won" ? { ...way, streak: way.streak + 1 } : null));
   $("other").onclick = $("levels").onclick = menu;
   $("talk").onsubmit = (e) => { e.preventDefault(); say(line.value.trim()); };
