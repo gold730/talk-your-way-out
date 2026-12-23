@@ -288,7 +288,7 @@
     bars.setAttribute("aria-label", "After each message: " + moves.map((m) => `${m.trust}%`).join(", ")); $("copy").textContent = "Copy result";
   }
   $("copy").onclick = async () => {
-    const el = $("copy"), text = Result.share(level.name, game.result === "won", moves);
+    const el = $("copy"), text = Result.share(level.name, game.result === "won", moves, way);
     try { await navigator.clipboard.writeText(text); el.textContent = "Copied!"; hear((s) => s.click()); } catch { el.textContent = "Can't copy here"; }
     setTimeout(() => { el.textContent = "Copy result"; }, 2000);
   };
