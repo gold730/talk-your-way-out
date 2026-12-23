@@ -3,4 +3,8 @@
 !/index.html
 !/art
 !/game
+!/robots.txt
+!/sitemap.xml
+# Tells Bing the site is ours when we ask it to look again
+!/fbd77a0a2f7661d25dadc5b1e4203be5.txt
 /art/preview.html
