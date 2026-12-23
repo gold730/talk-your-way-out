@@ -1,0 +1,8 @@
+// The short address, talkyourwayout.pages.dev. Cloudflare Pages serves the page itself,
+// and passes everything under /api/ on to the game in ../worker.mjs.
+{
+  "name": "talkyourwayout",
+  "pages_build_output_dir": "out", // filled by build.sh
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "GAME", "service": "talk-your-way-out" }]
+}
