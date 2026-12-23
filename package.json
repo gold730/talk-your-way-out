@@ -1,0 +1,13 @@
+{
+  "name": "talk-your-way-out",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Talk AI characters into breaking their own rules",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

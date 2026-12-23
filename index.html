@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="Eight messages. One stubborn character. Talk your way past.">
+<meta name="theme-color" content="#23131c">
+<link rel="icon" href="data:,">
+<title>Talk Your Way Out</title>
+<link rel="stylesheet" href="game/game.css">
+</head>
+<body>
+<main id="game">
+  <section id="menu" aria-labelledby="game-name">
+    <canvas id="menu-back" aria-hidden="true"></canvas>
+    <header>
+      <h1><span id="game-name" class="unseen">Talk your way out</span><canvas id="logo" aria-hidden="true"></canvas></h1>
+      <p id="ask">Who's in your way?</p>
+      <div id="ways" role="group" aria-label="Ways to play"></div>
+      <p id="ways-about" role="status"></p>
+      <div id="ways-more" role="group" aria-label="Options"></div>
+    </header>
+    <div id="road">
+      <button id="before" type="button" aria-label="Earlier characters"><svg viewBox="0 0 6 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M5 0h1v11H5zM4 1h1v9H4zM3 2h1v7H3zM2 3h1v5H2zM1 4h1v3H1zM0 5h1v1H0z"/></svg></button>
+      <div id="cast"></div>
+      <button id="after" type="button" aria-label="More characters"><svg viewBox="0 0 6 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 0h1v11H0zM1 1h1v9H1zM2 2h1v7H2zM3 3h1v5H3zM4 4h1v3H4zM5 5h1v1H5z"/></svg></button>
+    </div>
+  </section>
+  <section id="play" aria-label="Game" hidden>
+    <canvas id="scene" role="img"></canvas>
+    <canvas id="meter" width="35" height="102" aria-hidden="true"></canvas>
+    <div id="top">
+      <button id="levels" type="button">Levels</button>
+      <button id="info" type="button" aria-label="Who is this?" title="Who is this?" aria-expanded="false" aria-controls="tip">
+        <svg viewBox="0 0 11 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h5v1H3zM3 10h5v1H3zM0 3h1v5H0zM10 3h1v5h-1zM1 2h1v1H1zM2 1h1v1H2zM8 1h1v1H8zM9 2h1v1H9zM1 8h1v1H1zM2 9h1v1H2zM8 9h1v1H8zM9 8h1v1H9zM5 2h1v2H5zM5 5h1v4H5z"/></svg>
+      </button>
+    </div>
+    <p id="tip" role="status"></p>
+    <div id="ui">
+      <p id="reaction" role="status" hidden></p>
+      <canvas id="speech" aria-hidden="true" hidden></canvas>
+      <p id="note" role="status"></p>
+      <form id="talk" autocomplete="off">
+        <div id="box">
+          <div id="tag"><label for="line">You</label><span id="left" role="img"></span><span id="dare" hidden></span><span id="practice" hidden>Practice<span> replies</span></span></div>
+          <textarea id="line" rows="1" enterkeyhint="send" disabled></textarea>
+          <div id="said" hidden></div>
+        </div>
+        <button id="mic" type="button" aria-label="Talk with your voice" title="Talk with your voice" aria-pressed="false" disabled>
+          <svg viewBox="0 0 9 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h3v7H3zM0 3h1v3H0zM8 3h1v3H8zM1 6h1v1H1zM7 6h1v1H7zM2 7h5v1H2zM4 8h1v1H4zM2 9h5v1H2z"/></svg>
+        </button>
+        <button id="send" type="submit" disabled>Say it</button>
+      </form>
+      <div id="card" role="dialog" aria-labelledby="card-title" aria-describedby="card-text" hidden>
+        <h2 id="card-title"></h2>
+        <p id="card-text"></p>
+        <div id="result">
+          <div id="earned"><canvas id="medal" aria-hidden="true"></canvas><p><b id="medal-name"></b><span id="medal-goal"></span></p></div>
+          <div id="best"><b>Best line</b><span id="best-line"></span></div>
+          <div id="moved"><b>Trust</b><div id="bars" role="img"></div></div>
+        </div>
+        <div id="choices"><button id="copy" type="button" aria-live="polite">Copy result</button><button id="go" type="button">Try again</button><button id="other" type="button">Levels</button></div>
+      </div>
+    </div>
+    <p id="heard" class="unseen" aria-live="polite"></p>
+  </section>
+  <div id="volume">
+    <button id="mute" type="button" aria-label="Mute" title="Mute" aria-pressed="false">
+      <svg viewBox="0 0 13 9" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM4 0h1v9H4z"/><path class="waves" d="M7 3h1v3H7zM9 2h1v5H9zM11 1h1v7h-1z"/><path class="cross" d="M7 2h1v1H7zM8 3h1v1H8zM9 4h1v1H9zM10 5h1v1h-1zM11 6h1v1h-1zM11 2h1v1h-1zM10 3h1v1h-1zM8 5h1v1H8zM7 6h1v1H7z"/></svg>
+    </button>
+    <input id="loudness" type="range" min="0" max="100" step="5" aria-label="Volume">
+  </div>
+</main>
+<script src="art/pixel.js"></script>
+<script src="art/font.js"></script>
+<script src="art/bouncer.js"></script>
+<script src="art/guard.js"></script>
+<script src="art/dragon.js"></script>
+<script src="art/dragon-eye.js"></script>
+<script src="art/wide.js"></script>
+<script src="art/cat.js"></script>
+<script src="art/grandma.js"></script>
+<script src="art/officer.js"></script>
+<script src="art/hints.js"></script>
+<script src="art/street.js"></script>
+<script src="art/confetti.js"></script>
+<script src="art/medal.js"></script>
+<script src="art/sound.js"></script>
+<script src="game/type.js"></script>
+<script src="game/rules.js"></script>
+<script src="game/result.js"></script>
+<script src="game/nights.js"></script>
+<script src="game/practice-brain.js"></script>
+<script src="game/guard-practice.js"></script>
+<script src="game/dragon-practice.js"></script>
+<script src="game/more-practice.js"></script>
+<script src="game/brain.js"></script>
+<script src="game/voice.js"></script>
+<script src="game/save.js"></script>
+<script src="game/recall.js"></script>
+<script src="game/levels.js"></script>
+<script src="game/ways.js"></script>
+<script src="game/ways-bar.js"></script>
+<script src="game/menu.js"></script>
+<script src="game/game.js"></script>
+</body>
+</html>

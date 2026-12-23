@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk Your Way Out: character test page</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 12px; background: #0f0b1b; color: #f3e6e2; font: 16px/1.4 "Courier New", monospace; }
+  canvas { image-rendering: pixelated; display: block; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  button { font: inherit; color: inherit; background: #2c284b; border: 0; box-shadow: inset 0 -4px #1c1732; padding: 10px 16px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #a3246f; box-shadow: inset 0 -4px #5a1a55; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #35d3e6; outline-offset: 2px; }
+  label { display: flex; gap: 12px; align-items: center; }
+  input { accent-color: #ff3d94; width: 200px; }
+  output { min-width: 5ch; }
+</style>
+<canvas id="c" width="320" height="180" role="img" aria-label="Pixel art character"></canvas>
+<div class="bar" id="levels"></div>
+<label>Trust <input id="trust" type="range" min="0" max="100" step="5" value="40"><output id="out">40%</output></label>
+<div class="bar" id="moods"></div>
+<script src="pixel.js"></script>
+<script src="bouncer.js"></script>
+<script src="guard.js"></script>
+<script src="dragon.js"></script>
+<script src="font.js"></script>
+<script src="wide.js"></script>
+<script src="cat.js"></script>
+<script src="grandma.js"></script>
+<script src="officer.js"></script>
+<script src="sound.js"></script>
+<script>
+  const { W, H, Layer } = Pixel, cv = document.getElementById("c"), ctx = cv.getContext("2d"), layer = new Layer();
+  const img = new ImageData(new Uint8ClampedArray(layer.d.buffer), W, H), bar = document.getElementById("moods"), trust = document.getElementById("trust");
+  const LEVELS = { bouncer: ["1. Bouncer", Bouncer], guard: ["2. Guard", Guard], dragon: ["3. Dragon", Dragon], cat: ["4. Cat", Cat], grandma: ["5. Grandma", Grandma], officer: ["6. Officer", Officer] };
+  let who = "bouncer", audio = null, sound = null, on = false;
+  const sfx = document.createElement("button"); sfx.id = "sound"; sfx.textContent = "Sound: off"; sfx.setAttribute("aria-pressed", "false");
+  // Browsers only allow sound after a click, so this starts switched off
+  sfx.onclick = () => {
+    if (!sound) { audio = new AudioContext(); sound = GameSound.create(audio); }
+    on = !on; sfx.textContent = "Sound: " + (on ? "on" : "off"); sfx.setAttribute("aria-pressed", on);
+    if (on) { audio.resume(); sound.volume(0.7); sound.go(who); } else sound.volume(0);
+  };
+  setInterval(() => { if (on && !document.hidden) sound.schedule(audio.currentTime + 0.4); }, 100);
+  document.addEventListener("visibilitychange", () => { if (audio) document.hidden ? audio.suspend() : on && audio.resume(); });
+  const levels = document.getElementById("levels");
+  for (const [k, [name]] of Object.entries(LEVELS)) {
+    const b = document.createElement("button"); b.textContent = name; b.dataset.w = k; b.setAttribute("aria-pressed", k === who);
+    b.onclick = () => { who = k; world = since = 0; for (const x of levels.children) if (x.dataset.w) x.setAttribute("aria-pressed", x.dataset.w === k); if (on) sound.go(k); set("idle"); }; levels.append(b);
+  }
+  levels.append(sfx);
+  let mood = "idle", world = 0, since = 0, last = 0;
+  // Whole-number scaling only, so every pixel stays square
+  function fit() {
+    const dpr = devicePixelRatio || 1, k = Math.max(1, Math.floor(Math.min((innerWidth - 24) * dpr / W, (innerHeight - 240) * dpr / H)));
+    cv.style.width = (W * k) / dpr + "px"; cv.style.height = (H * k) / dpr + "px";
+  }
+  function set(m) {
+    if (m !== mood) { mood = m; since = 0; if (on) sound.mood(who, m); }
+    for (const b of bar.children) b.setAttribute("aria-pressed", b.dataset.m === m);
+  }
+  for (const m of Bouncer.moods) {
+    const b = document.createElement("button"); b.textContent = m[0].toUpperCase() + m.slice(1); b.dataset.m = m;
+    b.onclick = () => { if (m === mood) { since = 0; if (on) sound.mood(who, m); } set(m); }; bar.append(b);
+  }
+  trust.oninput = () => { document.getElementById("out").textContent = trust.value + "%"; set(trust.value < 20 ? "angry" : trust.value < 70 ? "idle" : "smirk"); };
+  function tick(now) {
+    if (now - last >= 1000 / Bouncer.FPS) {
+      last = now - ((now - last) % (1000 / Bouncer.FPS));
+      LEVELS[who][1].draw(layer, mood, world, since); ctx.putImageData(img, 0, 0); world++; since++;
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize", fit); fit(); set("idle"); requestAnimationFrame(tick);
+</script>
+</html>

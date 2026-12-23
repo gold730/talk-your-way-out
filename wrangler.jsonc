@@ -1,0 +1,14 @@
+// Settings for the online version, on Cloudflare's free plan. "npm run online" publishes it.
+{
+  "name": "talk-your-way-out",
+  "main": "online/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "." }, // .assetsignore lets only the page, art and game through
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "GAMES", "class_name": "Game" }, { "name": "METER", "class_name": "Meter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Game", "Meter"] }],
+  "observability": { "enabled": true }
+}
