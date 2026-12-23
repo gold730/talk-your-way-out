@@ -13,7 +13,7 @@ The animation style is approved and stays as it is. Everything else can get bett
 | 6b. Three more characters (done) | The Cat, the Grandma and the Officer, each with a different puzzle | All six can be played in order |
 | 7. Result card (done) | "I beat the Bouncer in 4 messages" card and medals | A result can be copied in one tap |
 | 8. Launch (done) | A free online version with daily AI limits | A stranger can play from a link |
-| 9. Share | A share button | A win can be sent to a friend in one tap |
+| 9. Share (done) | A share button | A win can be sent to a friend in one tap |
 | 10. Coins | Coins for winning, more for fewer messages, dares and long Dungeon runs | A win pays out, and the coins are still there tomorrow |
 | 11. Shop | Hints, character outfits and menu songs, bought only with coins | Something bought shows up in the game |
 | 12. Badges | Rewards for odd wins | A badge shows on the menu |
@@ -26,7 +26,6 @@ Coins never cost real money.
 
 1. **The AI characters are barely tested with real players.** Their personalities and difficulty are mostly tuned against scripted games.
 2. **The free online AI is limited.** It covers a few dozen games a day, then players get practice replies.
-3. **Sharing takes a paste.** A result is copied as text, and there is no share button yet.
 
 ## Accessibility
 

@@ -29,7 +29,7 @@ The free AI has a daily limit. When it runs out, characters use written practice
 
 # Roadmap
 
-![Roadmap: six characters are done. Next, in order: share, coins, shop, badges, new faces, and more](docs/roadmap.png)
+![Roadmap: six characters and sharing are done. Next, in order: coins, shop, badges, new faces, and more](docs/roadmap.png)
 
 ### ✅ Done
 
@@ -40,6 +40,7 @@ The free AI has a daily limit. When it runs out, characters use written practice
 | **Five ways to play** | Solo, Dares, 2 players, Tonight's Bouncer and the Dungeon |
 | **Different nights** | The Bouncer's mood changes each game, so one script can't always win |
 | **Medals and result card** | Gold, silver or bronze, your best line, and a small icon to share it |
+| **Share button** | Send your result, or the game, to a friend from the menu or during a game |
 | **Voice, music and sound** | Talk with your mic, a menu song, and sounds for every mood |
 | **Online for free** | Play in the browser, on a phone or a computer |
 
@@ -49,12 +50,11 @@ The free AI has a daily limit. When it runs out, characters use written practice
 
 | | | The plan |
 |---|---|---|
-| 1 | **Share** | A share button, so you can send your win to a friend in one tap |
-| 2 | **Coins** | Win a level to get paid. Fewer messages, dares and long Dungeon runs pay more. Never real money |
-| 3 | **Shop** | Spend your coins on hints, outfits for the characters and new menu songs |
-| 4 | **Badges** | Rewards for odd wins, like getting through on your very last message |
-| 5 | **New faces** | More characters to talk your way past |
-| 6 | **And more** | Possible new updates after that |
+| 1 | **Coins** | Win a level to get paid. Fewer messages, dares and long Dungeon runs pay more. Never real money |
+| 2 | **Shop** | Spend your coins on hints, outfits for the characters and new menu songs |
+| 3 | **Badges** | Rewards for odd wins, like getting through on your very last message |
+| 4 | **New faces** | More characters to talk your way past |
+| 5 | **And more** | Possible new updates after that |
 
 ## How the AI is kept honest
 
