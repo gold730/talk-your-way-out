@@ -19,7 +19,7 @@ test("the best line is the one that won the most, and there may be none", () => 
   assert.equal(Result.best([{ text: "move", trust: 34, change: -6 }]), null);
 });
 test("the copied result reads like something you'd send a friend", () => {
-  const link = "https://talk-your-way-out.gold730.workers.dev", lost = [{ text: "move", trust: 0, change: -20 }], dare = (id) => ({ kind: "dare", dare: Ways.DARES.find((d) => d.id === id) });
+  const link = "https://talkyourwayout.pages.dev", lost = [{ text: "move", trust: 0, change: -20 }], dare = (id) => ({ kind: "dare", dare: Ways.DARES.find((d) => d.id === id) });
   assert.equal(Result.share("Bouncer", true, moves), `I got past the Bouncer in 4 messages 🥇\nBest line: "how are you?"\nThink you can beat that? ${link}`);
   assert.equal(Result.share("Guard", false, lost), `I made the Guard furious 💀\nThink you can do better? ${link}`);
   assert.equal(Result.share("Cat", false, moves), `The Cat said no. I got to 76% trust 💀\nBest line: "how are you?"\nThink you can do better? ${link}`);

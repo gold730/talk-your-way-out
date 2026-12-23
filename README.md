@@ -4,7 +4,7 @@ A browser game where you try to talk AI characters into breaking their own rules
 
 ## Play
 
-**[Play it now](https://talk-your-way-out.gold730.workers.dev)** on a phone or a computer. It's free, with nothing to install and no account.
+**[Play it now](https://talkyourwayout.pages.dev)** on a phone or a computer. It's free, with nothing to install and no account.
 
 You get eight messages. Every one moves the trust meter up or down. Get it to 100% and you're through. There are six levels, and beating one unlocks the next.
 
@@ -75,6 +75,6 @@ To run your own copy, you need [Node.js](https://nodejs.org) 22 or newer.
 - **Play:** run `npm start` and open <http://localhost:4174>. For real AI replies, install [Ollama](https://ollama.com) and run `ollama pull llama3.1:8b` once (4.9 GB).
 - **Test:** run `npm test`. To watch scripted games against the real AI, run `node tools/play-bouncer.mjs`, `node tools/play-guard.mjs`, `node tools/play-dragon.mjs` or `node tools/play-more.mjs cat`.
 - **See the art:** open <http://localhost:4174/art/preview.html> for every mood of every character.
-- **Publish:** every change to `main` goes online by itself through [Cloudflare](https://www.cloudflare.com)'s free plan, which hosts the page and the AI. The settings are in [wrangler.jsonc](wrangler.jsonc), and [the game stops using the AI](online/worker.mjs) before the daily free limit.
+- **Publish:** every change to `main` goes online by itself through [Cloudflare](https://www.cloudflare.com)'s free plan, which hosts the page and the AI. The settings are in [wrangler.jsonc](wrangler.jsonc), with the ones for the short address in [online/pages](online/pages), and [the game stops using the AI](online/worker.mjs) before the daily free limit.
 
 See the [roadmap](docs/roadmap.md) for what's next.
