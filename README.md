@@ -29,7 +29,7 @@ The free AI has a daily limit. When it runs out, characters use written practice
 
 # Roadmap
 
-![Roadmap: six characters are done. Coins, a shop, badges, scores, sharing and new faces come next](docs/roadmap.png)
+![Roadmap: six characters are done. Next, in order: share, coins, shop, badges, new faces, and more](docs/roadmap.png)
 
 ### ✅ Done
 
@@ -43,29 +43,18 @@ The free AI has a daily limit. When it runs out, characters use written practice
 | **Voice, music and sound** | Talk with your mic, a menu song, and sounds for every mood |
 | **Online for free** | Play in the browser, on a phone or a computer |
 
-### 🪙 Next: coins
+### 🔜 Next, in this order
 
 *Planned, not in the game yet.*
 
-| | The plan |
-|---|---|
-| **Earn coins** | Win a level to get paid. Fewer messages, dares and long Dungeon runs pay more |
-| **Daily bonus** | Extra coins for beating Tonight's Bouncer |
-| **The shop** | Spend coins on hints, outfits for the characters and new menu songs |
-| **No real money** | Coins only come from playing |
-
-### 🔭 Later
-
-*Planned, not in the game yet.*
-
-| | The plan |
-|---|---|
-| **Cleaner menu** | Less on the screen, easier to pick who to talk to |
-| **Badges** | Rewards for odd wins, like getting through on your very last message |
-| **Scores** | A leaderboard for the fewest messages and the longest Dungeon run |
-| **Share a win** | A link that lets a friend try to beat your result |
-| **New faces** | More characters to talk your way past |
-| **Patch log** | Tricks that worked too well, and how they were fixed |
+| | | The plan |
+|---|---|---|
+| 1 | **Share** | A share button, so you can send your win to a friend in one tap |
+| 2 | **Coins** | Win a level to get paid. Fewer messages, dares and long Dungeon runs pay more. Never real money |
+| 3 | **Shop** | Spend your coins on hints, outfits for the characters and new menu songs |
+| 4 | **Badges** | Rewards for odd wins, like getting through on your very last message |
+| 5 | **New faces** | More characters to talk your way past |
+| 6 | **And more** | Possible new updates after that |
 
 ## How the AI is kept honest
 
