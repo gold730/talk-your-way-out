@@ -13,6 +13,9 @@
 <main id="game">
   <section id="menu" aria-labelledby="game-name">
     <canvas id="menu-back" aria-hidden="true"></canvas>
+    <button class="share" type="button" aria-label="Share" title="Share">
+      <svg viewBox="0 0 11 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M8 0h3v3H8zM0 4h3v3H0zM8 8h3v3H8zM7 2h1v1H7zM5 3h2v1H5zM3 4h2v1H3zM3 6h2v1H3zM5 7h2v1H5zM7 8h1v1H7z"/></svg><span role="status"></span>
+    </button>
     <header>
       <h1><span id="game-name" class="unseen">Talk your way out</span><canvas id="logo" aria-hidden="true"></canvas></h1>
       <p id="ask">Who's in your way?</p>
@@ -33,6 +36,9 @@
       <button id="levels" type="button">Levels</button>
       <button id="info" type="button" aria-label="Who is this?" title="Who is this?" aria-expanded="false" aria-controls="tip">
         <svg viewBox="0 0 11 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h5v1H3zM3 10h5v1H3zM0 3h1v5H0zM10 3h1v5h-1zM1 2h1v1H1zM2 1h1v1H2zM8 1h1v1H8zM9 2h1v1H9zM1 8h1v1H1zM2 9h1v1H2zM8 9h1v1H8zM9 8h1v1H9zM5 2h1v2H5zM5 5h1v4H5z"/></svg>
+      </button>
+      <button class="share" type="button" aria-label="Share" title="Share">
+        <svg viewBox="0 0 11 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M8 0h3v3H8zM0 4h3v3H0zM8 8h3v3H8zM7 2h1v1H7zM5 3h2v1H5zM3 4h2v1H3zM3 6h2v1H3zM5 7h2v1H5zM7 8h1v1H7z"/></svg><span role="status"></span>
       </button>
     </div>
     <p id="tip" role="status"></p>
@@ -59,7 +65,7 @@
           <div id="best"><b>Best line</b><span id="best-line"></span></div>
           <div id="moved"><b>Trust</b><div id="bars" role="img"></div></div>
         </div>
-        <div id="choices"><button id="copy" type="button" aria-live="polite">Copy result</button><button id="go" type="button">Try again</button><button id="other" type="button">Levels</button></div>
+        <div id="choices"><button id="go" type="button">Try again</button><button id="other" type="button">Levels</button></div>
       </div>
     </div>
     <p id="heard" class="unseen" aria-live="polite"></p>

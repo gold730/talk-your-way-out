@@ -13,8 +13,8 @@ button, textarea { font: inherit; color: inherit; border: 0; border-radius: 0; }
 button { --face: var(--raised); --top: var(--lit); --under: var(--panel); min-height: 44px; padding: calc(3 * var(--u)) calc(9 * var(--u)); background: var(--face); box-shadow: inset 0 0 0 var(--u) var(--ink), inset 0 calc(2 * var(--u)) 0 var(--top), inset 0 calc(-3 * var(--u)) 0 var(--under); text-transform: uppercase; cursor: pointer; flex: none; }
 button:hover:not(:disabled) { --face: var(--edge); }
 button:active:not(:disabled) { box-shadow: inset 0 0 0 var(--u) var(--ink), inset 0 calc(4 * var(--u)) 0 var(--under); }
-#send, #card.won #copy, #card.lost #go { --face: var(--pink-dark); --top: #ff9ac6; --under: #5a1a55; color: #fff; }
-#send:hover:not(:disabled), #card.won #copy:hover, #card.lost #go:hover { --face: #bf2f85; }
+#send, #go { --face: var(--pink-dark); --top: #ff9ac6; --under: #5a1a55; color: #fff; }
+#send:hover:not(:disabled), #go:hover { --face: #bf2f85; }
 button:disabled, textarea:disabled { cursor: default; opacity: 1; }
 #send:disabled { --face: #5a1a55; --top: var(--pink-dark); --under: #3b1240; color: #d9a3c4; }
 #mic:disabled { color: #8d87b3; }
@@ -22,12 +22,18 @@ button:disabled, textarea:disabled { cursor: default; opacity: 1; }
 
 /* ---------- the game ---------- */
 #scene, #meter { position: absolute; left: 0; top: 0; }
-#top { position: absolute; inset: 0 0 auto; display: flex; padding: max(4px, env(safe-area-inset-top)) 4px 0; }
-#top button { padding: 0 12px; background: none; box-shadow: none; text-shadow: var(--u) 0 var(--ink), calc(-1 * var(--u)) 0 var(--ink), 0 var(--u) var(--ink), 0 calc(-1 * var(--u)) var(--ink), var(--u) var(--u) var(--ink), calc(-1 * var(--u)) var(--u) var(--ink); }
+#top { position: absolute; z-index: 1; inset: 0 0 auto; pointer-events: none; display: flex; padding: max(4px, env(safe-area-inset-top)) 4px 0; }
+#top button { pointer-events: auto; padding: 0 12px; background: none; box-shadow: none; text-shadow: var(--u) 0 var(--ink), calc(-1 * var(--u)) 0 var(--ink), 0 var(--u) var(--ink), 0 calc(-1 * var(--u)) var(--ink), var(--u) var(--u) var(--ink), calc(-1 * var(--u)) var(--u) var(--ink); }
 #top button:hover { color: #ff9ac6; }
-#top #info { display: grid; place-items: center; width: 44px; padding: 0; opacity: 0.55; }
+#top #info, .share, #top .share { position: relative; display: grid; place-items: center; width: 44px; padding: 0; background: none; box-shadow: none; opacity: 0.55; }
+.narrow #top #info, .narrow #top .share { width: 36px; }
+#menu > .share { position: absolute; z-index: 1; left: 4px; top: max(4px, env(safe-area-inset-top)); }
+#game .share:is(:hover, :active, :focus-visible, :has(span:not(:empty))) { opacity: 1; box-shadow: none; }
+.share span { position: absolute; left: 0; top: 100%; padding: calc(2 * var(--u)) calc(5 * var(--u)) var(--u); background: var(--ink); color: #b5f6f4; white-space: nowrap; text-transform: none; }
+.share span:empty { display: none; }
+@media (max-height: 480px) { #menu > .share { left: auto; right: 4px; top: 52px; } #menu > .share span { left: auto; right: 0; } } /* a phone held sideways: the title fills the top left */
 #top #info:hover, #top #info[aria-expanded="true"] { opacity: 1; }
-#info svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); filter: drop-shadow(var(--u) var(--u) 0 var(--ink)); }
+#info svg, .share svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); filter: drop-shadow(var(--u) var(--u) 0 var(--ink)); }
 #ui { position: absolute; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: var(--wide, 100%); display: flex; flex-direction: column; gap: 4px; }
 /* The tip when you walk in: under the Levels button, clear of the trust meter, gone after 8 seconds */
 #tip { position: absolute; left: max(8px, env(safe-area-inset-left)); top: calc(max(4px, env(safe-area-inset-top)) + 50px); width: min(36vw, calc(160 * var(--u))); padding: calc(4 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u)) calc(9 * var(--u)); background: var(--panel); box-shadow: inset calc(3 * var(--u)) 0 0 #f4b566, 0 0 0 var(--u) var(--edge), 0 0 0 calc(2 * var(--u)) var(--ink); cursor: pointer; visibility: hidden; transform: translateX(-110%); transition: transform 300ms ease-in, visibility 0s 300ms; }
@@ -110,7 +116,6 @@ button:disabled, textarea:disabled { cursor: default; opacity: 1; }
 @keyframes rise { from { transform: translateY(calc(8 * var(--u))); opacity: 0; } }
 #card-text { padding: calc(3 * var(--u)) calc(7 * var(--u)); background: var(--ink); }
 #choices { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(4 * var(--u)); }
-#copy { min-width: calc(86 * var(--u)); }
 /* What you take away: one low row, so his face stays in view. On a phone the best line drops to a second row. */
 #result { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: calc(4 * var(--u)) calc(9 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)); background: var(--ink); box-shadow: inset 0 0 0 var(--u) var(--edge); text-align: left; }
 #result b { display: block; font-weight: inherit; color: var(--soft); }
@@ -191,6 +196,7 @@ button:disabled, textarea:disabled { cursor: default; opacity: 1; }
 #mute svg { width: calc(13 * var(--u)); height: calc(9 * var(--u)); overflow: visible; filter: drop-shadow(var(--u) var(--u) 0 var(--ink)); }
 #mute[aria-pressed="false"] .cross, #mute[aria-pressed="true"] .waves { display: none; }
 #loudness { --thumb: calc(7 * var(--u)); --at: calc(var(--thumb) / 2 + var(--full, 0.8) * (100% - var(--thumb))); appearance: none; width: calc(56 * var(--u)); height: 44px; margin: 0; background: none; cursor: pointer; touch-action: none; }
+@media (max-width: 359px) { #loudness { width: calc(40 * var(--u)); } } /* leaves room for the share icon */
 #loudness::-webkit-slider-runnable-track { height: calc(6 * var(--u)); background: linear-gradient(90deg, var(--on) var(--at), var(--raised) var(--at)); box-shadow: inset 0 0 0 var(--u) var(--ink), 0 0 0 var(--u) var(--ink); }
 #loudness::-moz-range-track { height: calc(6 * var(--u)); background: linear-gradient(90deg, var(--on) var(--at), var(--raised) var(--at)); box-shadow: inset 0 0 0 var(--u) var(--ink), 0 0 0 var(--u) var(--ink); }
 #loudness::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: calc(12 * var(--u)); margin-top: calc(-3 * var(--u)); background: var(--on-lit); box-shadow: inset 0 0 0 var(--u) var(--ink), inset 0 calc(-3 * var(--u)) 0 var(--on); }
